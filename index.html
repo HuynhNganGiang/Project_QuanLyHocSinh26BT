@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Học Sinh</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #f0f4f8, #c9e7ff);
+            min-height: 100vh;
+        }
+        .card {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">Quản Lý Học Sinh</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8">
+                <div class="card p-4">
+                    <h3 class="mb-3">Thêm học sinh mới</h3>
+                    <form id="studentForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="age" class="form-label">Tuổi</label>
+                            <input type="number" class="form-control" id="age" required min="6" max="18">
+                        </div>
+                        <div class="mb-3">
+                            <label for="class" class="form-label">Lớp</label>
+                            <input type="text" class="form-control" id="class" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Thêm</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card p-4">
+                    <h3 class="mb-3">Danh sách học sinh</h3>
+                    <table class="table table-striped" id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Họ và tên</th>
+                                <th>Tuổi</th>
+                                <th>Lớp</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dữ liệu sẽ được thêm ở đây -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const studentForm = document.getElementById('studentForm');
+        const studentTable = document.getElementById('studentTable').getElementsByTagName('tbody')[0];
+        let students = [];
+
+        studentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const age = document.getElementById('age').value;
+            const className = document.getElementById('class').value.trim();
+
+            if(name && age && className) {
+                students.push({ name, age, className });
+                renderTable();
+                studentForm.reset();
+            }
+        });
+
+        function renderTable() {
+            studentTable.innerHTML = '';
+            students.forEach((student, index) => {
+                const row = studentTable.insertRow();
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td>${student.className}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="deleteStudent(${index})">Xóa</button>
+                    </td>
+                `;
+            });
+        }
+
+        window.deleteStudent = function(index) {
+            if(confirm('Bạn có chắc muốn xóa học sinh này?')) {
+                students.splice(index, 1);
+                renderTable();
+            }
+        }
+    </script>
+</body>
+</html>
